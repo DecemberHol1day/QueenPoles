@@ -3,14 +3,29 @@
 int S[21], Q[21];
 int R[39]; //20+19
 int L[41];
-int n, ch;
+int n;
+long long ch;
 //матрицы
 int board[21][21];
-int ch_matrix = 0;
+long long ch_matrix = 0;
 
 /*--------------------------*/
 /*      СПОСОБ матрицами         */
 /*--------------------------*/
+void risovkaBoardMatrix() {   // ПОКАЗ ВИЗУАЛЬНО ГДЕ СТОЯТ ФЕРЗИ
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (board[i][j] == 1) {
+                printf("Q ");
+            }
+            else {
+                printf(". ");
+            }
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
 int isSafe(int stroka, int stolb) {   // ПРОВЕРКА КЛЕТКИ
     for (int i = 1; i < stroka; i++) {   // вверх по столбцу
         if (board[i][stolb] == 1) {
@@ -52,22 +67,9 @@ void solveMatrix() {
     }
     ch_matrix = 0;
     QueenMatrix(1);
-    printf("variants = %d\n", ch_matrix);
+    printf("variants = %lld\n", ch_matrix);
 }
-void risovkaBoardMatrix() {   // ПОКАЗ ВИЗУАЛЬНО ГДЕ СТОЯТ ФЕРЗИ
-    for (int i = 1; i <= n; i++) {
-        for (int j = 1; j <= n; j++) {
-            if (board[i][j] == 1) {
-                printf("Q ");
-            }
-            else {
-                printf(". ");
-            }
-        }
-        printf("\n");
-    }
-    printf("\n");
-}
+
 
 /*--------------------------*/
 /* СПОСОБ по лекции КОСТЮКА */
@@ -110,7 +112,7 @@ void solveKostyuk() {
     }
     ch = 0;
     Queen(1);
-    printf("variants = %d\n", ch);
+    printf("variants = %lld\n", ch);
 }
 int main()
 {
@@ -120,7 +122,6 @@ int main()
         printf("N Error");
         return 0;
     }
-
     solveMatrix(); // cпособ матрицы
     solveKostyuk(); // способ костюка
     return 0;
