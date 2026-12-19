@@ -11,7 +11,24 @@ int ch_matrix = 0;
 /*--------------------------*/
 /*      СПОСОБ матрицами         */
 /*--------------------------*/
-
+int isSafe(int stroka, int stolb) {
+    for (int i = 1; i < stroka; i++) {   // вверх по столбцу
+        if (board[i][stolb] == 1) {
+            return 0;
+        }
+    }
+    for (int i=stroka-1, j=stolb-1; i >= 1 && j >= 1; i--, j--) { // диагональ вверх-влево
+        if (board[i][j] == 1) {
+            return 0;
+        }
+    }
+    for (int i=stroka-1, j=stolb+1; i >= 1 && j <= n; i--, j++) { // диагональ вверх-вправо
+        if (board[i][j] == 1) {
+            return 0;
+        }
+    }
+    return 1; // если клетка безопасная
+}
 void QueenMatrix(int stroka) {
     if (stroka > n) {
         ch_matrix = ch_matrix + 1;
@@ -19,10 +36,11 @@ void QueenMatrix(int stroka) {
         return;
     }
     for (int stolb = 1; stolb <= n; stolb++) {
-
+        if (isSafe(stroka, stolb)) {
         board[stroka][stolb] = 1;
         QueenMatrix(stroka + 1);
         board[stroka][stolb] = 0;
+        }
     }
  }
 
