@@ -11,7 +11,7 @@ int ch_matrix = 0;
 /*--------------------------*/
 /*      СПОСОБ матрицами         */
 /*--------------------------*/
-int isSafe(int stroka, int stolb) {
+int isSafe(int stroka, int stolb) {   // ПРОВЕРКА КЛЕТКИ
     for (int i = 1; i < stroka; i++) {   // вверх по столбцу
         if (board[i][stolb] == 1) {
             return 0;
@@ -32,7 +32,7 @@ int isSafe(int stroka, int stolb) {
 void QueenMatrix(int stroka) {
     if (stroka > n) {
         ch_matrix = ch_matrix + 1;
-        printf("found\n");
+        risovkaBoardMatrix();
         return;
     }
     for (int stolb = 1; stolb <= n; stolb++) {
@@ -54,7 +54,20 @@ void solveMatrix() {
     QueenMatrix(1);
     printf("variants = %d\n", ch_matrix);
 }
-
+void risovkaBoardMatrix() {   // ПОКАЗ ВИЗУАЛЬНО ГДЕ СТОЯТ ФЕРЗИ
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (board[i][j] == 1) {
+                printf("Q ");
+            }
+            else {
+                printf(". ");
+            }
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
 
 /*--------------------------*/
 /* СПОСОБ по лекции КОСТЮКА */
@@ -97,7 +110,7 @@ void solveKostyuk() {
     }
     ch = 0;
     Queen(1);
-    printf("variants = %d", ch);
+    printf("variants = %d\n", ch);
 }
 int main()
 {
