@@ -146,6 +146,4 @@ int main()
 15) 21   -> N Error -> OK
 16) 100  -> N Error -> OK
 17) abc  -> N Error -> OK
-18) 3.14 -> N Error -> OK
-19) 1a   -> N Error -> OK
 */
