@@ -126,3 +126,26 @@ int main()
     solveKostyuk(); // способ костюка
     return 0;
 }
+
+
+/*
+1)  1  -> matrix: 1   | kostyak: 1   -> OK
+2)  2  -> matrix: 0   | kostyak: 0   -> OK
+3)  3  -> matrix: 0   | kostyak: 0   -> OK
+4)  4  -> matrix: 2   | kostyak: 2   -> OK
+5)  5  -> matrix: 10  | kostyak: 10  -> OK
+6)  6  -> matrix: 4   | kostyak: 4   -> OK
+7)  7  -> matrix: 40  | kostyak: 40  -> OK
+8)  8  -> matrix: 92  | kostyak: 92  -> OK
+9)  9  -> matrix: 352 | kostyak: 352 -> OK
+10) 10 -> matrix: 724 | kostyak: 724 -> OK
+11) 11 -> matrix: 2680 | kostyak: 2680 -> OK
+12) 12 -> matrix: 14200 | kostyak: 14200 -> OK
+13) 0    -> N Error -> OK
+14) -1   -> N Error -> OK
+15) 21   -> N Error -> OK
+16) 100  -> N Error -> OK
+17) abc  -> N Error -> OK
+18) 3.14 -> N Error -> OK
+19) 1a   -> N Error -> OK
+*/
