@@ -8,7 +8,8 @@ long long ch;
 //матрицы
 int board[21][21];
 long long ch_matrix = 0;
-
+//flag
+int showRisovka;
 /*--------------------------*/
 /*      СПОСОБ матрицами         */
 /*--------------------------*/
@@ -47,7 +48,9 @@ int isSafe(int stroka, int stolb) {   // ПРОВЕРКА КЛЕТКИ
 void QueenMatrix(int stroka) {
     if (stroka > n) {
         ch_matrix = ch_matrix + 1;
+        if (showRisovka  == 1) {
         risovkaBoardMatrix();
+        }
         return;
     }
     for (int stolb = 1; stolb <= n; stolb++) {
@@ -84,10 +87,12 @@ void Queen(int j) {
             Q[j] = i;
             if (j == n) {
                 ch = ch + 1;
+                if (showRisovka == 1) {
                 for (int k = 1; k <= n; k++) {
                     printf("%3d", Q[k]);
                 }
                 printf("\n");
+                }
                 }
                 else{
                     Queen(j+1);
@@ -117,9 +122,13 @@ void solveKostyuk() {
 int main()
 {
     printf("Enter N:\n");   // n <= 20
-    scanf("%d", &n);
-    if (n < 1 || n > 20) {
-        printf("N Error");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 20) {
+        printf("N Error\n");
+        return 0;
+    }
+    printf("Show solutions? 1 or 0\n");
+    if (scanf("%d", &showRisovka) != 1 || (showRisovka != 0 && showRisovka != 1)) {
+        printf("Error 0/1 solutions\n");
         return 0;
     }
     solveMatrix(); // cпособ матрицы
@@ -146,4 +155,6 @@ int main()
 15) 21   -> N Error -> OK
 16) 100  -> N Error -> OK
 17) abc  -> N Error -> OK
+18) showrisovka = 2 -> Error 0/1 solutions -> ok
+18) showrisovka = -1 -> Error 0/1 solutions -> ok
 */
