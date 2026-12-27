@@ -1,13 +1,13 @@
 #include <stdio.h>
 //костюка
-int S[21], Q[21];
-int R[39]; //20+19
-int L[41];
-int n;
-long long ch;
+int S[21], Q[21]; // S - занята ли строка i; Q - строка ферзя в столбце j
+int R[39]; //20+19 // занята ли диагональ j−i = const
+int L[41]; // занята ли диагональ j+i = const
+int n; // размер доски
+long long ch; // счётчик решений Костюка
 //матрицы
-int board[21][21];
-long long ch_matrix = 0;
+int board[21][21]; //стоит ли ферзь в клетке (i,j)
+long long ch_matrix = 0; // счётчик решений матричного метода
 //flag
 int showRisovka;
 /*--------------------------*/
